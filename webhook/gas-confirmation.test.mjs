@@ -99,3 +99,28 @@ test("requiresReview true rejects an otherwise verified previous grant", () => {
     message: "gas_confirmation_requires_review"
   });
 });
+
+const wrapHtmlService = userHtml => {
+  const outer = JSON.stringify({ userHtml }).replaceAll("\\", "\\\\").replace(/["{}]/g,
+    char => "\\x" + char.charCodeAt(0).toString(16));
+  return '<script>goog.script.init("' + outer + '");</script>';
+};
+
+test("Apps Script sandbox wrapper preserves a paid grant", () => {
+  assert.deepEqual(verifyGasConfirmationResponse(wrapHtmlService(html(sample)), eventId), {
+    granted: true, alreadyGranted: false, remainingCount: 3
+  });
+});
+
+test("Apps Script sandbox wrapper preserves the manual review rejection", () => {
+  const body = html({ ...sample, result: { ...sample.result, requiresReview: true } });
+  assert.throws(() => verifyGasConfirmationResponse(wrapHtmlService(body), eventId), {
+    message: "gas_confirmation_requires_review"
+  });
+});
+
+test("invalid Apps Script sandbox wrapper is rejected", () => {
+  assert.throws(() => verifyGasConfirmationResponse('<script>goog.script.init("bad");</script>', eventId), {
+    message: "gas_invalid_payload_json"
+  });
+});

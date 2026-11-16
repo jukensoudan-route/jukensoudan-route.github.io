@@ -25,7 +25,22 @@ function extractGasPayload(text) {
   if (typeof text !== "string" || text.length > 1000000) {
     throw new Error("gas_invalid_response");
   }
-  const content = normalizeGasHtml(text);
+  // HtmlService may embed the user HTML in a JSON argument encoded as a
+  // JavaScript string. Decode the outer string and parse JSON without eval.
+  const wrapper = /\bgoog\.script\.init\("((?:\\[^\r\n]|[^"\\\r\n])*)"/.exec(text);
+  let content;
+  if (wrapper) {
+    try {
+      const json = wrapper[1].replace(/\\(?:x([0-9a-f]{2})|u([0-9a-f]{4})|([\\/"]))/gi,
+        (_, hex, unicode, escaped) => escaped ?? String.fromCharCode(parseInt(hex ?? unicode, 16)));
+      content = JSON.parse(json).userHtml;
+      if (typeof content !== "string") throw new Error("missing userHtml");
+    } catch {
+      throw new Error("gas_invalid_payload_json");
+    }
+  } else {
+    content = normalizeGasHtml(text);
+  }
   const trimmed = content.trim();
   if (trimmed.startsWith("{")) {
     try { return JSON.parse(trimmed); }
