@@ -65,3 +65,37 @@ test("negative grant balance rejected", () => {
 test("empty event ID never confirms", () => {
   reject(html(sample), "");
 });
+
+test("missing requiresReview still allows a verified new grant", () => {
+  assert.deepEqual(verifyGasConfirmationResponse(JSON.stringify(sample), eventId), {
+    granted: true, alreadyGranted: false, remainingCount: 3
+  });
+});
+
+test("requiresReview true rejects an otherwise verified new grant", () => {
+  const response = { ...sample, result: { ...sample.result, requiresReview: true } };
+  assert.throws(() => verifyGasConfirmationResponse(html(response), eventId), {
+    message: "gas_confirmation_requires_review"
+  });
+});
+
+test("requiresReview false allows a verified new grant", () => {
+  const response = { ...sample, result: { ...sample.result, requiresReview: false } };
+  assert.deepEqual(verifyGasConfirmationResponse(html(response), eventId), {
+    granted: true, alreadyGranted: false, remainingCount: 3
+  });
+});
+
+test("missing requiresReview does not allow an unknown grant result", () => {
+  const { granted, ...result } = sample.result;
+  assert.throws(() => verifyGasConfirmationResponse(html({ ...sample, result }), eventId), {
+    message: "gas_grant_state_not_verified"
+  });
+});
+
+test("requiresReview true rejects an otherwise verified previous grant", () => {
+  const result = { ...sample.result, granted: false, alreadyGranted: true, requiresReview: true };
+  assert.throws(() => verifyGasConfirmationResponse(html({ ...sample, result }), eventId), {
+    message: "gas_confirmation_requires_review"
+  });
+});

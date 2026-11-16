@@ -73,6 +73,9 @@ export function verifyGasConfirmationResponse(text, eventId) {
   if (!result || result.paymentStatus !== "paid") {
     throw new Error("gas_payment_not_confirmed");
   }
+  if (result.requiresReview === true) {
+    throw new Error("gas_confirmation_requires_review");
+  }
   const newlyGranted = result.granted === true && result.alreadyGranted === false;
   const previouslyGranted = result.granted === false && result.alreadyGranted === true;
   if ((!newlyGranted && !previouslyGranted) ||
