@@ -32,7 +32,12 @@
     }
     * { box-sizing:border-box; }
     html,body { margin:0; padding:0; width:100%; }
+    html { background:#eaf0f7; }
     body {
+      --qa-page-width:430px;
+      max-width:var(--qa-page-width);
+      min-height:100vh;
+      margin-inline:auto;
       background:var(--bg); color:var(--text);
       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;
     }
@@ -190,6 +195,7 @@
     .rule ul { margin:8px 0 0; padding-left:25px; color:#536273; font-size:20px; line-height:1.85; font-weight:650; }
     .submit-wrap {
       position:fixed; left:0; right:0; bottom:0; z-index:30;
+      max-width:var(--qa-page-width); margin-inline:auto;
       padding:9px 8px calc(9px + env(safe-area-inset-bottom));
       background:rgba(244,248,252,.97); border-top:1px solid #DFE7F1;
     }
@@ -205,7 +211,7 @@
     }
     .modal-bg.show { display:flex; }
     .modal {
-      width:100%; max-width:650px; max-height:90vh; overflow-y:auto;
+      width:100%; max-width:calc(var(--qa-page-width) - 40px); max-height:90vh; overflow-y:auto;
       border-radius:26px; background:#fff; padding:27px 20px;
     }
     .modal-icon {
@@ -230,31 +236,29 @@
     }
     @keyframes spin { to { transform:rotate(360deg); } }
     iframe.backend-frame { position:absolute; width:1px; height:1px; left:-9999px; top:-9999px; border:0; }
-    @media (max-width:600px) {
-      .school-type-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .school-type-btn { min-height:54px; font-size:14px; }
-      .hero { padding:18px 14px 20px; }
-      .brand-logo { width:46px; height:46px; font-size:24px; }
-      .brand-title { font-size:23px; }
-      .brand-sub { font-size:14px; }
-      .hero h1 { font-size:31px; margin-top:17px; }
-      .hero p { font-size:17px; }
-      .bubble { font-size:19px; padding:14px; }
-      .page { padding:8px 7px 115px; }
-      .card { padding:18px 14px; }
-      .usage-title { font-size:23px; }
-      .usage-grid,.ticket-grid { grid-template-columns:1fr; }
-      .usage-value { font-size:33px; }
-      .form-title { font-size:27px; }
-      .form-desc { font-size:17px; }
-      .field-label { font-size:22px; }
-      .num,.icon { width:37px; height:37px; font-size:18px; }
-      select,input,textarea { font-size:20px; }
-      select,input { min-height:66px; }
-      textarea { min-height:190px; }
-      .rule ul { font-size:17px; }
-      .submit { min-height:72px; font-size:23px; }
-    }
+    .school-type-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .school-type-btn { min-height:54px; font-size:14px; }
+    .hero { padding:18px 14px 20px; }
+    .brand-logo { width:46px; height:46px; font-size:24px; }
+    .brand-title { font-size:23px; }
+    .brand-sub { font-size:14px; }
+    .hero h1 { font-size:31px; margin-top:17px; }
+    .hero p { font-size:17px; }
+    .bubble { font-size:19px; padding:14px; }
+    .page { padding:8px 7px 115px; }
+    .card { padding:18px 14px; }
+    .usage-title { font-size:23px; }
+    .usage-grid,.ticket-grid { grid-template-columns:1fr; }
+    .usage-value { font-size:33px; }
+    .form-title { font-size:27px; }
+    .form-desc { font-size:17px; }
+    .field-label { font-size:22px; }
+    .num,.icon { width:37px; height:37px; font-size:18px; }
+    select,input,textarea { font-size:20px; }
+    select,input { min-height:66px; }
+    textarea { min-height:190px; }
+    .rule ul { font-size:17px; }
+    .submit { min-height:72px; font-size:23px; }
 
     /* White/blue section background swap; form controls keep their original colors. */
     .hero { background:var(--blue); color:#fff; }
@@ -274,12 +278,12 @@
     .usage-card .status-icon,.usage-card .usage-value{color:#087b67}
       .rule{background:#f2f2f2;border-color:#ddd}
     .brand-logo{width:64px;height:64px;flex:0 0 64px;object-fit:contain;background:#fff;border-radius:0}
-    @media(max-width:600px){.brand-logo{width:54px;height:54px;flex-basis:54px}}
+    .brand-logo{width:54px;height:54px;flex-basis:54px}
       .usage-card .usage-label,.usage-card .usage-value{color:#123c34}
       .card > .rule{margin-top:0;margin-bottom:24px}
   
     .refund-link{display:block;margin:14px 0 0;padding:6px 0;border:0;background:transparent;color:#1768c9;text-decoration:underline;text-underline-offset:3px;font-family:inherit;font-weight:700;font-size:17px;line-height:1.5;cursor:pointer}
-    #refundPolicy{width:calc(100% - 24px);max-width:540px;max-height:85vh;margin:auto;padding:20px;border:0;border-radius:16px;background:#fff;color:#172231;overflow-y:auto;font-size:15px;line-height:1.65}
+    #refundPolicy{width:calc(100% - 24px);max-width:calc(var(--qa-page-width) - 24px);max-height:85vh;margin:auto;padding:20px;border:0;border-radius:16px;background:#fff;color:#172231;overflow-y:auto;font-size:15px;line-height:1.65}
     #refundPolicy::backdrop{background:rgba(15,23,42,.62)}
     #refundPolicy h2{margin:0 0 16px;padding-right:44px;font-size:20px;line-height:1.45}
     #refundPolicy h3{margin:14px 0 4px;font-size:16px}
@@ -348,7 +352,7 @@
     .pay-mark.mastercard i+ i{margin-left:-5px;background:#f79e1b;opacity:.9}
     .policy-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
     .policy-links .refund-link{margin:0}
-    #answerDisclaimer{width:calc(100% - 24px);max-width:620px;max-height:88vh;margin:auto;padding:22px;border:0;border-radius:16px;background:#fff;color:#172231;overflow-y:auto;font-size:15px;line-height:1.72}
+    #answerDisclaimer{width:calc(100% - 24px);max-width:calc(var(--qa-page-width) - 24px);max-height:88vh;margin:auto;padding:22px;border:0;border-radius:16px;background:#fff;color:#172231;overflow-y:auto;font-size:15px;line-height:1.72}
     #answerDisclaimer::backdrop{background:rgba(15,23,42,.62)}
     #answerDisclaimer h2{margin:0 0 16px;padding-right:52px;font-size:22px;line-height:1.45;color:#174e90}
     #answerDisclaimer h3{margin:22px 0 7px;font-size:18px;color:#174e90}
@@ -357,11 +361,9 @@
     #answerDisclaimer blockquote{margin:12px 0;padding:12px 14px;border-left:4px solid var(--blue);background:#edf5ff}
     #answerDisclaimer .disclaimer-emphasis{padding:12px;border:2px solid var(--blue);border-radius:10px;background:#fff8c9;text-align:center}
     #answerDisclaimer .refund-close{float:right;min-width:48px;min-height:38px;padding:5px 10px;border:2px solid var(--blue);border-radius:8px;background:#fff;color:#1768c9;cursor:pointer;font-size:14px;font-weight:800}
-    @media(max-width:600px){
-      .payment-logos{gap:6px}
-      .pay-label{width:100%}
-      #answerDisclaimer{padding:18px 16px}
-    }
+    .payment-logos{gap:6px}
+    .pay-label{width:100%}
+    #answerDisclaimer{padding:18px 16px}
 
   
     .agreement-box{
@@ -398,10 +400,8 @@
     }
     .confirm-consent{margin-top:16px}
     #confirmSendBtn:disabled{opacity:.42;cursor:not-allowed}
-    @media(max-width:600px){
-      .agreement-box{padding:14px}
-      .consent-check{font-size:15px}
-    }
+    .agreement-box{padding:14px}
+    .consent-check{font-size:15px}
 
   </style>
 </head>
