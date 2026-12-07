@@ -306,6 +306,32 @@ footer{background:#267EE6;color:#fff}
 
 /* Legal button within pricing box */
 .pricebox > .kikeroute-footer__legal{display:block !important;margin:14px auto 0 !important;width:fit-content !important;max-width:100% !important;border:2px solid #267EE6 !important;background:#fff !important;box-shadow:0 2px 8px rgba(0,65,130,.08) !important}
+
+/* Persistent two-tier action/footer dock: CTA above the blue operator bar */
+.bottom-dock{
+  position:fixed;z-index:80;left:50%;bottom:0;transform:translateX(-50%);
+  display:flex;flex-direction:column;width:min(100%,980px);
+  box-shadow:0 -3px 14px rgba(6,62,118,.14);
+}
+.bottom-dock .sticky{
+  display:flex !important;position:static !important;inset:auto !important;
+  justify-content:center;align-items:center;
+  z-index:auto !important;width:100%;padding:6px 12px !important;
+  border-top:1px solid var(--line);background:rgba(255,255,255,.97);
+}
+.bottom-dock .sticky .cta{width:100%;max-width:850px;min-height:45px;padding:6px 14px}
+.bottom-dock .kikeroute-footer{
+  position:static !important;z-index:auto !important;
+  padding:4px 12px calc(4px + env(safe-area-inset-bottom)) !important;
+  margin:0 !important;
+}
+.page{padding-bottom:calc(112px + env(safe-area-inset-bottom)) !important}
+@media(max-width:700px){
+  .bottom-dock .sticky{padding:5px 10px !important}
+  .bottom-dock .sticky .cta{min-height:45px}
+  .bottom-dock .kikeroute-footer{padding:4px 10px calc(4px + env(safe-area-inset-bottom)) !important}
+  .page{padding-bottom:calc(112px + env(safe-area-inset-bottom)) !important}
+}
 </style>
 </head>
 <body>
@@ -342,13 +368,15 @@ footer{background:#267EE6;color:#fff}
 
 
 </main>
-<footer class="kikeroute-footer">
+<div class="bottom-dock" role="region" aria-label="質問と運営情報">
+  <div class="sticky"><a class="cta" href="/hyogo/QA/" target="_blank" rel="noopener"><span class="lineicon">LINE</span><span class="question-button-label">ご質問はこちら(初回無料)</span></a></div>
+  <footer class="kikeroute-footer">
     <div class="kikeroute-footer__bottom">
       <span class="kikeroute-footer__copy">© 2026 高校受験Q&amp;A キケルート</span>
       <a class="kikeroute-footer__about" href="https://routeq.jp/">運営：ROUTEQ</a>
     </div>
   </footer>
-<div class="sticky"><a class="cta" href="/hyogo/QA/" target="_blank" rel="noopener"><span class="lineicon">LINE</span><span class="question-button-label">ご質問はこちら(初回無料)</span></a></div>
+</div>
 </div>
 </body>
 </html>
