@@ -322,6 +322,8 @@ footer{background:#267EE6;color:#fff}
 .bottom-dock .sticky .cta{width:100%;max-width:850px;min-height:45px;padding:6px 14px}
 .bottom-dock .kikeroute-footer{
   position:static !important;z-index:auto !important;
+  width:calc(100% - 24px) !important;max-width:850px !important;
+  align-self:center !important;border-radius:9px 9px 0 0 !important;
   padding:4px 12px calc(4px + env(safe-area-inset-bottom)) !important;
   margin:0 !important;
 }
@@ -329,7 +331,7 @@ footer{background:#267EE6;color:#fff}
 @media(max-width:700px){
   .bottom-dock .sticky{padding:5px 10px !important}
   .bottom-dock .sticky .cta{min-height:45px}
-  .bottom-dock .kikeroute-footer{padding:4px 10px calc(4px + env(safe-area-inset-bottom)) !important}
+  .bottom-dock .kikeroute-footer{width:calc(100% - 20px) !important;padding:4px 10px calc(4px + env(safe-area-inset-bottom)) !important}
   .page{padding-bottom:calc(112px + env(safe-area-inset-bottom)) !important}
 }
 </style>
