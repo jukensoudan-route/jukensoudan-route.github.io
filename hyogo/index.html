@@ -294,6 +294,15 @@ footer{background:#267EE6;color:#fff}
 }
 /* === END KIKEROUTE FOOTER ONE LINE V1 === */
 
+
+/* 2026-12-08: legal guidance and provider alignment */
+.kikeroute-footer{display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:8px !important;white-space:normal !important;padding:12px 16px !important}
+.kikeroute-footer__legal{display:block !important;padding:11px 12px !important;text-align:center !important;border-radius:9px !important;background:#fff !important;color:#07549d !important;font-size:clamp(12px,2.9vw,14px) !important;font-weight:800 !important;line-height:1.5 !important;text-decoration:none !important}
+.kikeroute-footer__legal:hover,.kikeroute-footer__legal:focus-visible{text-decoration:underline !important;outline-offset:3px !important}
+.kikeroute-footer__bottom{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;width:100% !important}
+.kikeroute-footer__bottom .kikeroute-footer__copy{white-space:normal !important}
+.kikeroute-footer__bottom .kikeroute-footer__about{white-space:nowrap !important}
+@media(max-width:700px){.kikeroute-footer{padding:10px !important}.kikeroute-footer__bottom{font-size:clamp(9px,2.45vw,11px) !important;gap:6px !important}}
 </style>
 </head>
 <body>
@@ -331,9 +340,11 @@ footer{background:#267EE6;color:#fff}
 
 </main>
 <footer class="kikeroute-footer">
-    <span class="kikeroute-footer__copy">© 2026 キケルート受験Q&A</span>
-    <a class="kikeroute-footer__about" href="https://routeq.jp/">ROUTEQ（ルーテック）</a>
-    <a class="kikeroute-footer__about" href="/hyogo/legal/">特定商取引法に基づく表記</a>
+    <a class="kikeroute-footer__legal" href="/hyogo/legal/" aria-label="利用規約・返金条件・プライバシーポリシーなどの重要事項を見る">利用規約・返金条件・プライバシーポリシーなどの重要事項はこちら →</a>
+    <div class="kikeroute-footer__bottom">
+      <span class="kikeroute-footer__copy">© 2026 高校受験Q&amp;A キケルート</span>
+      <a class="kikeroute-footer__about" href="https://routeq.jp/">提供：ROUTEQ</a>
+    </div>
   </footer>
 <div class="sticky"><a class="cta" href="/hyogo/QA/" target="_blank" rel="noopener"><span class="lineicon">LINE</span><span class="question-button-label">ご質問はこちら(初回無料)</span></a></div>
 </div>
