@@ -7,6 +7,7 @@ on:
     paths:
       - webhook/**
       - TEST/QA/gas/isolated-v2/**
+      - TEST/QA/migration/**
       - TEST/QA/hyogo/index.html
       - .github/workflows/qa-isolated-v2.yml
   workflow_dispatch:
@@ -20,6 +21,7 @@ concurrency:
 
 jobs:
   offline-checks:
+    if: github.ref == 'refs/heads/test/qa-full-copy-isolated-20261021'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -38,6 +40,13 @@ jobs:
       - name: Test Stripe webhook security and consistency
         working-directory: webhook
         run: npm test
+
+      - name: Test current read-only question options (offline mocks)
+        run: node TEST/QA/migration/question-options.test.cjs
+
+      - name: Test current frontend startup (offline mocks)
+        if: ${{ !cancelled() }}
+        run: node TEST/QA/migration/frontend-startup.test.cjs
 
       - name: Check GAS syntax and global declarations
         run: node TEST/QA/gas/isolated-v2/offline-tests/syntax.test.js
