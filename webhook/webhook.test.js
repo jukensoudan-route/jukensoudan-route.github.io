@@ -36,7 +36,20 @@ async function start(options = {}) {
   const calls = [];
   const fetchImpl = options.fetchImpl || (async (url, request) => {
     calls.push({ url, request, body: String(request.body) });
-    return new Response('{"ok":true,"granted":true}', { status: 200 });
+    const params = new URLSearchParams(String(request.body));
+    assert.equal(params.get("action"), "confirmCheckout");
+    assert.match(params.get("requestId"), /^stripe-webhook-evt_/);
+    return new Response(JSON.stringify({
+      ok: true,
+      type: "confirmCheckout",
+      requestId: params.get("requestId"),
+      result: {
+        paymentStatus: "paid",
+        granted: true,
+        alreadyGranted: false,
+        remainingCount: params.get("sessionId") === "cs_test_routeq_10" ? 10 : 3
+      }
+    }), { status: 200 });
   });
   const app = createWebhookApp({
     webhookSecret: options.webhookSecret ?? secret,
