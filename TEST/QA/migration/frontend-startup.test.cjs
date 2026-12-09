@@ -11,7 +11,7 @@ async function run(origin,configured){
  document:{createElement:element,addEventListener:(event,fn)=>handlers[event]=fn,getElementById(id){if(!elements.has(id))elements.set(id,element());return elements.get(id);}},
  window:{addEventListener(){}},console};
  vm.createContext(c);
- vm.runInContext(configured?source.replace('QUESTION_OPTIONS_URL = ROUTEQ_IS_TEST ? ""','QUESTION_OPTIONS_URL = ROUTEQ_IS_TEST ? "https://script.google.com/macros/s/TEST/exec"'):source,c);
+ vm.runInContext(configured?source.replace('const QUESTION_OPTIONS_URL = "";','const QUESTION_OPTIONS_URL = "https://script.google.com/macros/s/TEST/exec";'):source,c);
  const actualInitialize=vm.runInContext('initializeLiff',c);
  c.markLoad=()=>loads++;c.markLiff=()=>liffCalls++;
  vm.runInContext('loadQuestionOptions=async function(){markLoad()};initializeLiff=function(){markLiff()};changeTheme=function(){};renderQuestionOptions=function(){};setLoading=function(){};',c);
