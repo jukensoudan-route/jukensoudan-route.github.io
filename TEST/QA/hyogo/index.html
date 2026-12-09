@@ -443,7 +443,11 @@
     .routeq-site-footer small { font-size:13px; line-height:1.35; font-weight:700; letter-spacing:.02em; white-space:nowrap; }
     .routeq-site-footer a, .routeq-site-footer a:link, .routeq-site-footer a:visited, .routeq-site-footer a:hover, .routeq-site-footer a:active { display:inline-flex; align-items:center; justify-content:center; padding:2px 7px; border:1.5px solid #fff; border-radius:5px; background:transparent; color:#fff !important; -webkit-text-fill-color:#fff; font-size:13px; line-height:1.35; font-weight:800; text-decoration:none; white-space:nowrap; }
     @media(max-width:600px){ .qa-back-nav { padding:8px 12px; } .qa-back-nav a { font-size:15px; } .routeq-site-footer { padding:3px 8px; } .routeq-site-footer__inner { gap:6px; } .routeq-site-footer small, .routeq-site-footer a { font-size:clamp(10px, 3vw, 12px); } }
-</style>
+  @media (max-width:600px) {
+      .question-input-mode button { min-height:48px; }
+      #questionManual { scroll-margin-top:24px; }
+    }
+  </style>
 </head>
 <body><header class="hero image-hero" aria-label="キケルート高校受験Q&A"><img src="qalogo.png" width="1443" height="1090" alt="キケルート兵庫県版。高校受験で気になった事をここから質問。" fetchpriority="high" decoding="async"><img src="qa-four-steps.webp" width="2172" height="563" alt="チケット購入、ここで質問、専門家が回答、LINEで受け取る、の4工程。" loading="lazy" decoding="async"></header>
 
@@ -753,9 +757,19 @@
   </div>
 
   <iframe name="backendFrame" class="backend-frame"></iframe>
+  <script src="./qa02-test-config.js"></script>
+  <script src="./qa02-ui-proposal.js"></script>
 
   <script>
     const ROUTEQ_IS_TEST = true;
+    const qa02Config = window.ROUTEQ_QA02_CONFIG || Object.freeze({
+      environment:"isolated-test",origin:"https://test.kikeroute.jp",qaPath:"/hyogo/QA/",
+      allowLineConnection:false,allowGasReadFromBrowser:false,allowPost:false,relatedQuestionLookupEnabled:false
+    });
+    function qa02ShouldInitializeLiff() {
+      return !!window.ROUTEQ_QA02 &&
+        window.ROUTEQ_QA02.shouldInitializeLiff(qa02Config, window.location);
+    }
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby2essSvwGTDiMhyULuii0tE8XlQlwsjsbKGen_78FcfyQVOaf_05JW6L4mLMUQ5DUNQA/exec";
     const QUESTION_OPTIONS_URL = "";
     const QUESTION_OPTIONS_CACHE_KEY = "route_hyogo_question_options_v3";
@@ -939,7 +953,7 @@
       'dropdown';
 
 
-    function setQuestionMode(mode) {
+    function setQuestionMode(mode, options) {
 
       routeQuestionMode =
         mode === 'manual'
@@ -969,7 +983,7 @@
 
       clearApprovedValidation_();
 
-      if (!dropdownMode) {
+      if (!dropdownMode && !(options && options.skipFocus === true)) {
         document.getElementById('questionManual').focus();
       }
     }
@@ -2531,6 +2545,12 @@
           lineAccessToken = liff.getAccessToken();
           if (!lineAccessToken) throw new Error("LINE認証情報を取得できませんでした。");
           authenticated = true;
+          // Isolated TEST: LIFF auth and GAS usage are independent; never POST.
+          if (ROUTEQ_IS_TEST || !qa02Config.allowGasReadFromBrowser) {
+            document.getElementById("usageStatus").textContent = "隔離TEST：GAS通信は停止しています。";
+            setLoading(false);
+            return;
+          }
           timings.authReadyMs = Math.round(performance.now() - startedAt);
           document.getElementById("loginStatus").innerHTML =
             '<div class="status-icon is-authenticated">✓</div><div class="status-text">' +
@@ -2619,7 +2639,7 @@
       }
       changeTheme(false);
       renderSchoolTypeButtons("schoolTypeGrid", "", 1);
-      if ((location.origin === "https://kikeroute.jp" || /^kikeroute-web-isolated-preview-[a-z0-9]+-route-q\.vercel\.app$/.test(location.hostname)) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) initializeLiff();
+      if (qa02ShouldInitializeLiff()) initializeLiff();
     });
   </script>
 
