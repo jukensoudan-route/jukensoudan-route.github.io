@@ -1622,6 +1622,7 @@
     }
 
     async function postToGas(data) {
+      if (ROUTEQ_IS_TEST) throw new Error("隔離TESTのPOST通信は実結合検収まで停止しています。");
       if (data.action !== "submit") return postToGasUnlocked(data);
       // Atomic cross-tab exclusion. Unsupported browsers fail closed.
       if (!navigator.locks || typeof navigator.locks.request !== "function")
@@ -1649,6 +1650,7 @@
     }
 
     function postToGasUnlocked(data) {
+      if (ROUTEQ_IS_TEST) throw new Error("隔離TESTのPOST通信は実結合検収まで停止しています。");
       if (ROUTEQ_IS_TEST && !GAS_WEB_APP_URL) return Promise.reject(new Error("TEST用GASが未設定です。"));
       if (data.action === "submit" && qaSubmitState !== "READY")
         return Promise.reject(new Error("受付状態が不明です。再送を停止しました。"));
