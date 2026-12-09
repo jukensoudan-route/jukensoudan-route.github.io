@@ -105,7 +105,7 @@
       }
 
       function postToGas(data){
-      if (ROUTEQ_IS_TEST) throw new Error("隔離TESTのPOST通信は実結合検収まで停止しています。");
+      if (ROUTEQ_IS_TEST) return Promise.reject(new Error("隔離TESTのPOST通信は実結合検収まで停止しています。"));
         if (ROUTEQ_IS_TEST && !GAS_WEB_APP_URL) return Promise.reject(new Error("TEST用GASが未設定です。"));
         return new Promise(function(resolve,reject){
           const requestId = 'route_payment_' + Date.now() + '_' + Math.random().toString(36).slice(2);
