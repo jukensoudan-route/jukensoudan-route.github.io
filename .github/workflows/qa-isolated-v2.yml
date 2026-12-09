@@ -9,6 +9,7 @@ on:
       - TEST/QA/gas/isolated-v2/**
       - TEST/QA/migration/**
       - TEST/QA/hyogo/index.html
+      - TEST/QA/hyogo/qa02-*.js
       - .github/workflows/qa-isolated-v2.yml
   workflow_dispatch:
 
@@ -47,6 +48,10 @@ jobs:
       - name: Test current frontend startup (offline mocks)
         if: ${{ !cancelled() }}
         run: node TEST/QA/migration/frontend-startup.test.cjs
+
+      - name: Test QA02 isolated safety and related-question contract (offline mocks)
+        if: ${{ !cancelled() }}
+        run: node TEST/QA/migration/qa02-offline-tests.cjs
 
       - name: Check GAS syntax and global declarations
         run: node TEST/QA/gas/isolated-v2/offline-tests/syntax.test.js
