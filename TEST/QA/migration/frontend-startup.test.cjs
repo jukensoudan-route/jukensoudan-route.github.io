@@ -21,7 +21,8 @@ async function run(origin,configured){
 (async()=>{
  const unset=await run('http://localhost',false);assert.equal(unset.loads,0);assert.equal(unset.liffCalls,0);
  const configured=await run('http://localhost',true);assert.equal(configured.loads,1);assert.equal(configured.liffCalls,0);
- const preview=await run('https://kikeroute-web-isolated-preview-q2ubytjjd-route-q.vercel.app',false);assert.equal(preview.loads,0);assert.equal(preview.liffCalls,1);
+ const preview=await run('https://kikeroute-web-isolated-preview-q2ubytjjd-route-q.vercel.app',false);assert.equal(preview.loads,0);assert.equal(preview.liffCalls,0);
+ const fixed=await run('https://test.kikeroute.jp',false);assert.equal(fixed.loads,0);assert.equal(fixed.liffCalls,0);
  vm.runInContext('usageData={canSubmit:false};document.getElementById("rulesAgree").checked=true;updateSubmitState();',preview.c);
  assert.equal(preview.elements.get('submitBtn').disabled,true);
  preview.c.performance={now:()=>1};preview.c.navigator={userAgent:'offline-test'};
@@ -30,5 +31,5 @@ async function run(origin,configured){
  vm.runInContext('postToGas=async function(){return {canSubmit:false}};getCachedUsage=function(){return null};confirmStripeReturnIfNeeded=async function(){};updateUsage=function(){};',preview.c);
  await preview.actualInitialize();
  assert.match(preview.elements.get('loginStatus').innerHTML,/GAS本人確認は未検証/);
- console.log(JSON.stringify({status:'PASS',cases:5,scriptSyntax:scripts.length,externalRequests:0,scope:'offline DOM mocks only'}));
+ console.log(JSON.stringify({status:'PASS',cases:6,scriptSyntax:scripts.length,externalRequests:0,scope:'offline DOM mocks only'}));
 })().catch(e=>{console.error(e);process.exitCode=1});
