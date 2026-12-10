@@ -6,6 +6,7 @@
  */
 import express from "express";
 import Stripe from "stripe";
+import { assertDurableTestGrant } from "./strict-gas-grant.mjs";
 import { createHmac } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
@@ -133,7 +134,13 @@ export function createRouteqQaTestGateway({
         const reason = asString(decoded?.reason);
         throw new Error(SAFE_GAS_FAILURE_REASONS.has(reason) ? reason : "gas_grant_not_confirmed");
       }
-      // No ephemeral in-memory idempotency: GAS Payments state is the durable source.
+      // GAS must prove the completed grant from the durable Payments J/K/M record.
+      // A bare ok:true or the CURRENT Users balance never proves prior fulfillment.
+      assertDurableTestGrant(decoded, {
+        eventId:event.id,
+        sessionId:checked.session.id,
+        paymentIntentId:checked.session.payment_intent
+      });
       return res.status(200).json({received:true, verified:true, accepted:true});
     } catch (error) {
       // No request body, token, signing secret or customer details in logs.

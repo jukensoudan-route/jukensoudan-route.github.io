@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -439,9 +439,9 @@
     .qa-back-nav a { display:inline-flex; align-items:center; min-height:44px; color:#1768c9; font-size:16px; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
     .qa-back-nav a:focus-visible, .routeq-site-footer a:focus-visible { outline:3px solid #ffe23f; outline-offset:4px; border-radius:3px; }
     .routeq-site-footer { width:100%; padding:3px 12px; background:var(--blue); color:#fff; text-align:center; }
-    .routeq-site-footer__inner { width:100%; display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:8px; }
-    .routeq-site-footer small { font-size:13px; line-height:1.35; font-weight:700; letter-spacing:.02em; white-space:nowrap; }
-    .routeq-site-footer a, .routeq-site-footer a:link, .routeq-site-footer a:visited, .routeq-site-footer a:hover, .routeq-site-footer a:active { display:inline-flex; align-items:center; justify-content:center; padding:2px 7px; border:1.5px solid #fff; border-radius:5px; background:transparent; color:#fff !important; -webkit-text-fill-color:#fff; font-size:13px; line-height:1.35; font-weight:800; text-decoration:none; white-space:nowrap; }
+    .routeq-site-footer__inner { width:100%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .routeq-site-footer small { font-size:13px; line-height:1.35; font-weight:700; letter-spacing:.02em; white-space:normal; overflow-wrap:anywhere; }
+    .routeq-site-footer a, .routeq-site-footer a:link, .routeq-site-footer a:visited, .routeq-site-footer a:hover, .routeq-site-footer a:active { display:inline-flex; align-items:center; justify-content:center; padding:2px 7px; border:1.5px solid #fff; border-radius:5px; background:transparent; color:#fff !important; -webkit-text-fill-color:#fff; font-size:13px; line-height:1.35; font-weight:800; text-decoration:none; white-space:normal; overflow-wrap:anywhere; }
     @media(max-width:600px){ .qa-back-nav { padding:8px 12px; } .qa-back-nav a { font-size:15px; } .routeq-site-footer { padding:3px 8px; } .routeq-site-footer__inner { gap:6px; } .routeq-site-footer small, .routeq-site-footer a { font-size:clamp(10px, 3vw, 12px); } }
   @media (max-width:600px) {
       .question-input-mode button { min-height:48px; }
@@ -524,8 +524,8 @@
       <h2 class="form-title qa-form-heading">✅️質問を入力してください</h2>
 
       <div class="field">
-        <div class="field-label"><span class="num">1</span><span class="icon">📂</span><span>相談したい内容</span></div>
-        <select id="category" onchange="changeTheme(true)">
+        <div class="field-label" id="qa-category-label"><span class="num">1</span><span class="icon">📂</span><span>相談したい内容</span></div>
+        <select id="category" aria-labelledby="qa-category-label" onchange="changeTheme(true)">
           <option value="">内容を選択してください</option>
           <option value="school">志望校・高校選び</option>
           <option value="score">成績・入試得点</option>
@@ -539,8 +539,8 @@
       </div>
 
       <div class="field">
-        <div class="field-label"><span class="num">2</span><span class="icon">📝</span><span>質問テーマ</span></div>
-        <select id="theme" onchange="renderQuestionOptions()"><option value="">①を先に選んでから選択してください</option></select>
+        <div class="field-label" id="qa-theme-label"><span class="num">2</span><span class="icon">📝</span><span>質問テーマ</span></div>
+        <select id="theme" aria-labelledby="qa-theme-label" onchange="renderQuestionOptions()"><option value="">①を先に選んでから選択してください</option></select>
       </div>
 
       <div class="field">
@@ -620,7 +620,7 @@
       </div>
 
       <div class="field">
-        <div class="field-label question-heading"><span class="num">4</span><span class="icon">💬</span><span>質問内容</span><span class="manual-input-hint">「入力ボタン」を押すと、ご自分で入力できます。</span></div>
+        <div class="field-label question-heading" id="qa-question-label"><span class="num">4</span><span class="icon">💬</span><span>質問内容</span><span class="manual-input-hint">「入力ボタン」を押すと、ご自分で入力できます。</span></div>
 
         <div class="question-input-mode">
           <button type="button" id="questionModeDropdown" class="active" onclick="setQuestionMode('dropdown')">
@@ -631,11 +631,11 @@
           </button>
         </div>
 
-        <select id="question">
+        <select id="question" aria-labelledby="qa-question-label">
           <option value="">質問内容を選択してください</option>
         </select>
 
-        <textarea id="questionManual" placeholder="聞きたいことを1つに絞って入力してください。"></textarea>
+        <textarea id="questionManual" aria-labelledby="qa-question-label" placeholder="聞きたいことを1つに絞って入力してください。"></textarea>
 
         <div class="question-option-help">
           「相談したい内容」と「質問テーマ」を選ぶと、プルダウンの質問内容が表示されます。自由に聞きたい場合は「入力ボタン」を選んでください。
@@ -782,7 +782,7 @@
     const USAGE_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
     let liffInitialization = null;
     let lineProfile = null;
-    let lineAccessToken = null;
+    let lineIdToken = null;
     let usageData = null;
     let isSending = false;
     let isValidatingQuestion = false;
@@ -2068,7 +2068,7 @@
         );
       }
 
-      if (!lineAccessToken) {
+      if (!lineIdToken) {
         return showMessage(
           "接続をご確認ください",
           "LINE認証情報を確認できません。LINEから開き直してください。",
@@ -2097,7 +2097,7 @@
               "validateQuestion",
 
             idToken:
-              lineAccessToken,
+              lineIdToken,
 
             category:
               data.category,
@@ -2312,7 +2312,7 @@
 
       try {
 
-        if (!lineAccessToken) {
+        if (!lineIdToken) {
           throw new Error(
             "LINE認証情報を確認できません。LINEから開き直してください。"
           );
@@ -2325,7 +2325,7 @@
               "submit",
 
             idToken:
-              lineAccessToken,
+              lineIdToken,
 
             category:
               data.category,
@@ -2442,12 +2442,12 @@
 
     async function buyTicket(ticketCode) {
       try {
-        if (!lineAccessToken) throw new Error("LINE認証情報を取得できませんでした。");
+        if (!lineIdToken || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(lineIdToken)) throw new Error("LINE ID Tokenを取得できません。openid権限を確認してください。");
         setLoading(true,"決済画面を準備しています","そのまま少々お待ちください。");
 
         const result = await postToGas({
           action:"createCheckout",
-          idToken:lineAccessToken,
+          idToken:lineIdToken,
           ticketCode:ticketCode
         });
 
@@ -2505,7 +2505,7 @@
       try {
         const result = await postToGas({
           action:"confirmCheckout",
-          idToken:lineAccessToken,
+          idToken:lineIdToken,
           sessionId:payment.sessionId
         });
         cleanStripeReturnUrl();
@@ -2542,8 +2542,8 @@
             setLoading(false);
             return;
           }
-          lineAccessToken = liff.getAccessToken();
-          if (!lineAccessToken) throw new Error("LINE認証情報を取得できませんでした。");
+          lineIdToken = (typeof liff.getIDToken === "function") ? liff.getIDToken() : null;
+          if (!lineIdToken || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(lineIdToken)) throw new Error("LINE ID Tokenを取得できません。openid権限を確認してください。");
           authenticated = true;
           // Isolated TEST: LIFF auth and GAS usage are independent; never POST.
           if (ROUTEQ_IS_TEST || !qa02Config.allowGasReadFromBrowser) {
@@ -2576,7 +2576,7 @@
           const usageTask = (async function() {
             await confirmStripeReturnIfNeeded();
             const usageStartedAt = performance.now();
-            const result = await postToGas({ action:"usage", idToken:lineAccessToken });
+            const result = await postToGas({ action:"usage", idToken:lineIdToken });
             timings.usageApiMs = Math.round(performance.now() - usageStartedAt);
             return result;
           })();
