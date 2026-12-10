@@ -1,0 +1,23 @@
+name: Webhook unit tests
+
+on:
+  push:
+    branches:
+      - fix/stripe-webhook-safety-gates-20261015
+
+permissions:
+  contents: read
+
+jobs:
+  webhook-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Run Webhook unit tests
+        working-directory: webhook
+        run: npm test
