@@ -7,12 +7,13 @@
 import express from "express";
 import Stripe from "stripe";
 import { assertDurableTestGrant } from "./strict-gas-grant.mjs";
-import { createHmac } from "node:crypto";
+import { createHmac, createHash, randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const TEST_ACCOUNT = "acct_1TjYNMIRwv4Jy7lt";
 const TEST_USER = "U_ROUTEQ_ISOLATED_MOCK_20261023";
 const TEST_MARKER = "ROUTEQ_QA_ISOLATED_STRIPE_TEST_20261023";
+const LEGACY_PAID_SESSION_DIGESTS = new Set(["7f0fc03525c0117042f0e9d121b831e9c95598e85f9ad531b7be0fbd4cc6d169", "3a508ad8e0d2efaa18365b30650fafd6a93e730993097affb340af65af8f7bf4", "daf0d9ac6622e170359f32280b5345b5261d5146bb7031d21479e60b6acd79c3", "225de2d150f38a9718157fdc828a6990552ac960360daeb120df2e48c2217a97"]);
 const ALLOWED_TYPES = new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded"]);
 const TICKETS = Object.freeze({
   ticket3: Object.freeze({amount: 1000, count: 3}),
@@ -43,9 +44,13 @@ export function validateIsolatedTestSession(session) {
     return {ok:false, reason:"not_a_paid_test_session"};
   }
   const meta = session.metadata || {};
-  if (asString(meta.routeq_test_marker) !== TEST_MARKER ||
-      asString(meta.line_user_id) !== TEST_USER ||
-      asString(session.client_reference_id) !== TEST_USER) {
+  const user = asString(meta.line_user_id);
+  const marker = asString(meta.routeq_test_marker);
+  const legacy = !Object.prototype.hasOwnProperty.call(meta, "routeq_test_marker") &&
+      LEGACY_PAID_SESSION_DIGESTS.has(createHash("sha256").update(session.id,"utf8").digest("hex"));
+  if ((marker !== TEST_MARKER && !legacy) ||
+      !(user === TEST_USER || /^U[a-f0-9]{32}$/.test(user)) ||
+      asString(session.client_reference_id) !== user) {
     return {ok:false, reason:"not_the_isolated_fixture"};
   }
   const code = asString(meta.ticket_code), def = TICKETS[code];
@@ -57,9 +62,9 @@ export function validateIsolatedTestSession(session) {
   return {ok:true, session:{
     id:session.id, payment_intent:session.payment_intent, livemode:false,
     mode:"payment", status:"complete", payment_status:"paid",
-    amount_total:def.amount, currency:"jpy", client_reference_id:TEST_USER,
-    metadata:{line_user_id:TEST_USER, display_name:"ROUTEQ isolated TEST",
-      routeq_test_marker:TEST_MARKER, ticket_code:code, grant_count:String(def.count)}
+    amount_total:def.amount, currency:"jpy", client_reference_id:user,
+    metadata:{line_user_id:user, display_name:"ROUTEQ isolated TEST",
+      ...(legacy ? {} : {routeq_test_marker:TEST_MARKER}), ticket_code:code, grant_count:String(def.count)}
   }};
 }
 
@@ -68,11 +73,11 @@ function readiness({ enabled, webhookSecret, stripeTestKey, sharedSecret, gasUrl
   try { parsed = new URL(gasUrl); } catch { return false; }
   return enabled === "ON" && /^whsec_/.test(webhookSecret) &&
     /^(sk_test_|rk_test_)/.test(stripeTestKey) &&
-    sharedSecret.length >= 32 &&
+    /^[a-f0-9]{64}$/.test(sharedSecret) &&
     parsed.protocol === "https:" &&
     parsed.hostname === "script.google.com" &&
-    /^\/macros\/s\/[^/]+\/exec$/.test(parsed.pathname) &&
-    parsed.searchParams.get("action") === "routeqQaStripeTestWebhook";
+    parsed.pathname === "/macros/s/AKfycbz28Po1iAZufOHfYoaclQHq05z_YV4_ubBUtyf2bvkgfheDnLf6LMaqpBEmmnex4OEO/exec" &&
+    !parsed.search && !parsed.hash && !parsed.username && !parsed.password;
 }
 
 export function createRouteqQaTestGateway({
@@ -113,18 +118,22 @@ export function createRouteqQaTestGateway({
       if (retrieved.id !== id) throw new Error("retrieved_session_mismatch");
       const checked = validateIsolatedTestSession(retrieved);
       if (!checked.ok) return res.status(200).json({received:true, ignored:true});
-      const payload = JSON.stringify({
-        v:1, source:"ROUTEQ_QA_TEST_GATEWAY", stripeAccount:TEST_ACCOUNT,
-        eventId:event.id, eventType:event.type, session:checked.session
-      });
-      const timestamp = Math.floor(clock() / 1000);
-      const signature = createHmac("sha256",sharedSecret).update(timestamp+"."+payload,"utf8").digest("hex");
+      if (!/^evt_[A-Za-z0-9_]{1,200}$/.test(event.id || "")) throw new Error("invalid_event_id");
+      const action="routeqTestInternalStripeWebhook", timestamp=clock(), requestId="route_"+timestamp+"_"+randomUUID().replaceAll("-","");
+      const signature=createHmac("sha256",sharedSecret).update(JSON.stringify([action,timestamp,requestId,event.id,id]),"utf8").digest("hex");
+      const payload=JSON.stringify({action,timestamp,requestId,eventId:event.id,sessionId:id,signature});
       failureStage = "gateway_gas_fetch_failed";
-      const response = await fetchImpl(gasUrl,{
-        method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},
-        body:JSON.stringify({timestamp,payload,signature}),
-        redirect:"follow", signal:AbortSignal.timeout(20000)
+      let response = await fetchImpl(gasUrl,{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:payload,redirect:"manual",signal:AbortSignal.timeout(20000)
       });
+      if([302,303].includes(response.status)){
+        const loc=response.headers.get("Location"),u=new URL(loc);
+        const paramNames=[...u.searchParams.keys()].sort().join(",");
+        if(u.origin!=="https://script.googleusercontent.com"||u.pathname!=="/macros/echo"||u.hash||u.username||u.password||
+            paramNames!=="lib,user_content_key"||!u.searchParams.get("lib")||!u.searchParams.get("user_content_key"))throw new Error("gas_redirect_rejected");
+        response=await fetchImpl(u.href,{method:"GET",redirect:"manual",signal:AbortSignal.timeout(20000)});
+      }
       failureStage = "gateway_gas_http_failed";
       if (!response.ok) throw new Error("gas_http_rejected");
       failureStage = "gateway_gas_json_failed";
