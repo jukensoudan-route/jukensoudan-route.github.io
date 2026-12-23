@@ -12,6 +12,34 @@
 .wrap{max-width:980px;margin:auto;background:var(--pale);min-height:100vh}.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);z-index:5}.barin{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:900px;margin:auto;padding:9px 18px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:900}.brand img{width:120px;height:46px;object-fit:contain}.back{border:1px solid var(--border);border-radius:100px;padding:7px 13px;text-decoration:none;font-size:13px;font-weight:800;white-space:nowrap}.hero{padding:38px 20px 35px;background:linear-gradient(135deg,#267EE6,#1768C9);color:#fff;text-align:center}.hero .eyebrow{margin:0;font-size:13px;font-weight:900;letter-spacing:.1em}.hero h1{margin:8px 0 10px;font-size:clamp(24px,4.8vw,36px);line-height:1.35}.hero p{margin:0;font-size:14px}.hero .pill{display:inline-block;margin-top:17px;background:#fff;color:var(--navy);border-radius:100px;padding:5px 15px;font-weight:800;font-size:13px}.content{max-width:880px;margin:auto;padding:22px 18px 40px}.toc{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}.toc a{display:inline-block;background:#fff;border:1px solid var(--border);border-radius:50px;padding:7px 13px;font-weight:800;text-decoration:none;font-size:13px}.section{scroll-margin-top:80px;margin:0 0 18px;padding:21px 22px;border:1px solid var(--border);border-radius:20px;background:white;box-shadow:0 4px 18px rgba(20,85,153,.045)}.section h2{color:var(--navy);font-size:22px;line-height:1.4;margin:0 0 16px;padding-bottom:12px;border-bottom:3px solid #e9f2ff}.section h3{color:var(--deep);font-size:16px;margin:20px 0 6px}.section p{margin:5px 0 12px;font-size:14px}.section ul{margin:6px 0 16px;padding-left:24px;font-size:14px}.section li{margin-bottom:7px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:15px 14px;border:1px solid var(--border);border-radius:14px;background:var(--pale)}.tile h3{margin:0 0 6px;color:var(--navy);font-size:14px}.tile p{margin:0;font-size:14px}.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.price .tile{text-align:center}.price strong{display:block;font-size:21px;color:var(--navy)}.price small{font-size:12px;color:var(--sub)}.notice{padding:12px 14px;margin:14px 0;border-radius:12px;background:#FFF8D8;border-left:4px solid #E4AF20;font-size:14px}.notice.blue{background:#eef6ff;border-color:var(--blue)}.policy{border-top:1px solid var(--border);margin-top:14px;padding-top:4px}.action{text-align:center;margin:26px 0}.button{display:inline-flex;justify-content:center;min-width:250px;padding:12px 20px;border-radius:100px;background:var(--yellow);color:var(--navy);text-decoration:none;font-weight:900}.footer{background:var(--blue);color:#fff;padding:17px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}.footer a{color:#fff;font-weight:800}
 @media(max-width:650px){.barin{padding:8px 12px}.brand img{width:96px;height:40px}.back{font-size:12px;padding:7px 10px}.hero{padding:28px 14px}.content{padding:14px 10px 28px}.toc{gap:6px}.toc a{font-size:12px;padding:7px 10px}.section{padding:17px 15px;border-radius:14px}.section h2{font-size:19px}.grid{grid-template-columns:1fr}.price{gap:6px}.price .tile{padding:10px 4px}.price strong{font-size:17px}}
 </style>
+<!-- ROUTEQ GA4: public informational pages only -->
+<script>
+(function () {
+  const ids = {'kikeroute.jp':'G-CE222XK2MF','test.kikeroute.jp':'G-LD392VKFLC','routeq.jp':'G-PYE97ST18E'};
+  const id = Object.prototype.hasOwnProperty.call(ids, location.hostname) ? ids[location.hostname] : null;
+  if (!id || window.__routeqGa4 || window.gtag || document.querySelector('script[src*="googletagmanager.com"]')) return;
+  window.__routeqGa4 = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){window.dataLayer.push(arguments);};
+  const url = new URL(location.origin + location.pathname);
+  const query = new URLSearchParams(location.search);
+  // Approved non-personal campaign values for attribution test.
+  const campaigns = {utm_source:['chatgpt.com'],utm_medium:['referral'],utm_campaign:['ga4_test']};
+  for (const [key, values] of Object.entries(campaigns)) {
+    const v = query.get(key);
+    if (query.getAll(key).length === 1 && values.includes(v)) url.searchParams.set(key,v);
+  }
+  let ref = '';
+  try { if(document.referrer) ref = new URL(document.referrer).origin + '/'; } catch (_) {}
+  gtag('js', new Date());
+  gtag('config', id, {send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false, page_location:url.href, page_referrer:ref});
+  gtag('event','page_view',{send_to:id,page_location:url.href,page_referrer:ref,page_title:document.title});
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.appendChild(script);
+})();
+</script>
 </head>
 <body><div class="wrap">
 <header class="bar"><div class="barin">
@@ -71,6 +99,10 @@
 <h3>5．個人情報の保存・削除</h3><p>取得した個人情報は、サービスの提供、利用履歴の管理、法令上の義務への対応等に必要な期間保存します。保存の必要がなくなった個人情報は、法令に基づく保存義務等がある場合を除き、適切な方法で削除します。</p>
 <h3>6．未成年者の個人情報</h3><p>中学生など未成年者の成績・進路に関する情報を慎重に取り扱います。未成年者に関する相談は、原則として保護者の関与のもとで利用いただくことを想定しています。法令上、法定代理人の同意が必要な場合には、適切に確認します。</p>
 <h3>7．個人情報に関するお問い合わせ</h3><p>ご本人の個人情報について、開示、訂正、利用停止、消去等をご希望の場合は、必要な本人確認を行い、法令に基づき適切に対応します。</p>
+<h3>8．アクセス解析ツールの利用について</h3>
+<p>当事業は、サイトの利用状況の把握、サービスの改善および集客効果の分析のため、Google LLCが提供するGoogle Analyticsを利用します。</p>
+<p>Google AnalyticsはCookie等を利用し、閲覧ページ、閲覧日時、参照元、端末・ブラウザの情報、おおよその地域、サイト内の操作状況等を収集します。これらの情報はGoogleに送信され、同社の方針に従って取り扱われます。氏名、連絡先、LINEユーザーID、質問内容、認証情報、カード情報等をアクセス解析に送信しないよう設定します。</p>
+<p>Googleによる情報の取扱いは、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Googleのサービスを使用するサイトやアプリから収集した情報の使用</a>をご確認ください。Google Analyticsによる計測を無効にするには、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer">Google Analyticsオプトアウトアドオン</a>をご利用いただけます。</p>
 <p><strong>個人情報取扱事業者：</strong>ROUTEQ（ルーテック）</p><p><strong>キケルートQ&Aのお問い合わせ先：</strong><a href="mailto:info@kikeroute.jp">info@kikeroute.jp</a></p>
 <p>本ポリシーは、法令やサービス内容の変更等に応じて、必要に応じて見直します。</p>
 </section>
