@@ -348,9 +348,19 @@ footer{background:#267EE6;color:#fff}
   const query = new URLSearchParams(location.search);
   // Approved non-personal campaign values for attribution test.
   const campaigns = {utm_source:['chatgpt.com'],utm_medium:['referral'],utm_campaign:['ga4_test']};
-  for (const [key, values] of Object.entries(campaigns)) {
-    const v = query.get(key);
-    if (query.getAll(key).length === 1 && values.includes(v)) url.searchParams.set(key,v);
+  const socialSource = query.get('utm_source');
+  const socialRequested = ['instagram','threads','twitter','facebook','tiktok','youtube','line'].includes(socialSource);
+  const socialValid = socialRequested &&
+    query.getAll('utm_source').length === 1 &&
+    query.get('utm_medium') === 'social' && query.getAll('utm_medium').length === 1 &&
+    query.get('utm_campaign') === 'kikeroute_social' && query.getAll('utm_campaign').length === 1;
+  if (socialValid) {
+    for (const key of ['utm_source','utm_medium','utm_campaign']) url.searchParams.set(key,query.get(key));
+  } else if (!socialRequested) {
+    for (const [key, values] of Object.entries(campaigns)) {
+      const v = query.get(key);
+      if (query.getAll(key).length === 1 && values.includes(v)) url.searchParams.set(key,v);
+    }
   }
   let ref = '';
   try { if(document.referrer) ref = new URL(document.referrer).origin + '/'; } catch (_) {}
