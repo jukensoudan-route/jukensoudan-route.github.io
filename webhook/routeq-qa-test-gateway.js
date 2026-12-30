@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const TEST_ACCOUNT = "acct_1TjYNMIRwv4Jy7lt";
 const TEST_USER = "U_ROUTEQ_ISOLATED_MOCK_20261023";
-const TEST_MARKER = "ROUTEQ_QA_ISOLATED_STRIPE_TEST_20261023";
+const TEST_MARKER = "ROUTEQ_QA_ISOLATED_STRIPE_TEST2_20261230";
 const LEGACY_PAID_SESSION_DIGESTS = new Set(["7f0fc03525c0117042f0e9d121b831e9c95598e85f9ad531b7be0fbd4cc6d169", "3a508ad8e0d2efaa18365b30650fafd6a93e730993097affb340af65af8f7bf4", "daf0d9ac6622e170359f32280b5345b5261d5146bb7031d21479e60b6acd79c3", "225de2d150f38a9718157fdc828a6990552ac960360daeb120df2e48c2217a97"]);
 const ALLOWED_TYPES = new Set(["checkout.session.completed", "checkout.session.async_payment_succeeded"]);
 const TICKETS = Object.freeze({
