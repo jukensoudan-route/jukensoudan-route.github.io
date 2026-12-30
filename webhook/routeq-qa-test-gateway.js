@@ -76,7 +76,7 @@ function readiness({ enabled, webhookSecret, stripeTestKey, sharedSecret, gasUrl
     /^[a-f0-9]{64}$/.test(sharedSecret) &&
     parsed.protocol === "https:" &&
     parsed.hostname === "script.google.com" &&
-    parsed.pathname === "/macros/s/AKfycbz28Po1iAZufOHfYoaclQHq05z_YV4_ubBUtyf2bvkgfheDnLf6LMaqpBEmmnex4OEO/exec" &&
+    parsed.pathname === "/macros/s/TEST2_RELAY_DEPLOYMENT_PENDING/exec" &&
     !parsed.search && !parsed.hash && !parsed.username && !parsed.password;
 }
 
